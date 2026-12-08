@@ -9,6 +9,9 @@ from data_cafe import CAFE_DATA
 from data_shopping import SHOPPING_DATA
 from data_socializing import SOCIALIZING_DATA
 from data_workplace import WORKPLACE_DATA
+from data_interview import INTERVIEW_DATA
+from data_hospital import HOSPITAL_DATA
+from data_convenience_store import CONVENIENCE_STORE_DATA
 
 BASE_DOCS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "materials", "documents"))
 TOPICS_JSON_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src", "data", "topics"))
@@ -20,6 +23,9 @@ TOPICS_LIST = [
     ("Shopping", "shopping", SHOPPING_DATA),
     ("Socializing", "socializing", SOCIALIZING_DATA),
     ("Workplace", "workplace", WORKPLACE_DATA),
+    ("Interview", "interview", INTERVIEW_DATA),
+    ("Hospital", "hospital", HOSPITAL_DATA),
+    ("Convenience Store", "convenience_store", CONVENIENCE_STORE_DATA),
 ]
 
 def render_markdown(topic_data):
@@ -118,6 +124,8 @@ import cafeTopic from "./cafe.json";
 import shoppingTopic from "./shopping.json";
 import socializingTopic from "./socializing.json";
 import workplaceTopic from "./workplace.json";
+import interviewTopic from "./interview.json";
+import hospitalTopic from "./hospital.json";
 
 export const ALL_TOPICS: Topic[] = [
   airportTopic as unknown as Topic,
@@ -128,6 +136,8 @@ export const ALL_TOPICS: Topic[] = [
   shoppingTopic as unknown as Topic,
   socializingTopic as unknown as Topic,
   workplaceTopic as unknown as Topic,
+  interviewTopic as unknown as Topic,
+  hospitalTopic as unknown as Topic,
 ];
 
 export function getTopicById(id: string): Topic | undefined {

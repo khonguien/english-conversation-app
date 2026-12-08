@@ -9,7 +9,10 @@ const files = [
   'cafe.json',
   'shopping.json',
   'socializing.json',
-  'workplace.json'
+  'workplace.json',
+  'interview.json',
+  'hospital.json',
+  'convenience_store.json'
 ];
 
 let totalScenarios = 0;

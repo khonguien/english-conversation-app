@@ -1,0 +1,30 @@
+[Thu ngân] Chào bạn! Mình cần giúp gì không ạ?	[Cashier] Hi there! Can I help you with anything?
+[Khách] Chào bạn! Bạn hâm nóng hộp cơm gà này giúp mình được không?	[Customer] Hey! Could you heat up this chicken rice box for me?
+[Thu ngân] Được chứ ạ! Bạn muốn hâm nóng kỹ hay ấm vừa thôi?	[Cashier] Sure thing! Do you want it really hot or just warm?
+[Khách] Nóng kỹ một chút nhé. À, cho mình lấy thêm combo bánh mì kẹp và trà đá ở quầy nữa nha.	[Customer] Nice and hot, please. Also, can I get the sandwich and iced tea combo from the counter?
+[Thu ngân] Okie bạn! Combo đó hời lắm luôn. Để mình bỏ hộp cơm vào lò vi sóng nhé.	[Cashier] Got it! That combo is a great deal. Let me put your rice box in the microwave.
+[Khách] Cảm ơn nhé! Mình đứng đợi ngay ở quầy luôn à?	[Customer] Thanks! Should I wait right here at the counter?
+[Thu ngân] Vâng, khoảng một phút thôi ạ. Bạn cần đũa hay nĩa không?	[Cashier] Yes, just one minute. Do you need chopsticks or a fork?
+[Khách] Cho mình xin đũa với khăn giấy nhé. Thêm ít dụng cụ ăn uống nữa nha, mình ăn cùng bạn.	[Customer] Chopsticks and a napkin, please. Maybe some extra utensils too—I'm eating with a friend.
+[Thu ngân] Không vấn đề gì ạ! Đồ ăn nóng, combo và dụng cụ ăn của bạn đây. Cẩn thận hộp hơi nóng nha!	[Cashier] No problem! Here's your hot food, your combo, and the utensils. Careful, the box is hot!
+[Khách] Tuyệt quá, cảm ơn bạn nhiều nhé!	[Customer] Awesome, thank you so much!
+[Thu ngân] Chào bạn! Hôm nay mình cần làm dịch vụ gì ạ?	[Cashier] Hello! What can I do for you today?
+[Khách] Chào bạn! Mình đến để nhận một gói hàng.	[Customer] Hi! I'm here to pick up a package.
+[Thu ngân] Vâng ạ! Bạn có sẵn mã nhận hàng và giấy tờ tùy thân không?	[Cashier] Sure! Do you have your pickup code and ID?
+[Khách] Có đây ạ, mã nhận hàng trên điện thoại và căn cước của mình đây.	[Customer] Yep, here's the pickup code on my phone and my ID.
+[Thu ngân] Để mình kiểm tra... Thấy rồi ạ! Gói hàng của bạn đây. Bạn ký tên vào đây giúp mình nhé.	[Cashier] Let me check... Found it! Here's your package. Just sign right here, please.
+[Khách] Xong rồi! À, mình nạp tiền điện thoại với đóng hóa đơn tiền điện luôn được không?	[Customer] Done! Oh, can I also top up my phone and pay an electric bill?
+[Thu ngân] Được chứ ạ! Bạn muốn nạp bao nhiêu tiền vào điện thoại?	[Cashier] Of course! How much do you want to top up?
+[Khách] Nạp 20 đô nhé. Còn đây là mã vạch hóa đơn tiền điện của mình.	[Customer] Twenty dollars, please. And here's the barcode for my electric bill.
+[Thu ngân] Rồi ạ! Để mình quét mã vạch trước... Xong hết rồi nha! Cả hai đều đã thanh toán.	[Cashier] Got it! Let me scan the barcode first... All set! Both are done.
+[Khách] Nhanh quá luôn. Cảm ơn bạn nhiều nhé!	[Customer] That was so fast. Thanks a lot!
+[Thu ngân] Chào bạn! Hôm nay mình lấy bấy nhiêu thôi đúng không ạ?	[Cashier] Hello! Is that everything for you today?
+[Khách] Vâng, chỉ mấy gói bim bim này với một chai nước thôi ạ.	[Customer] Yes, just these snacks and a bottle of water.
+[Thu ngân] Bạn có app cửa hàng hay số điện thoại để tích điểm không ạ?	[Cashier] Do you have our store app or a phone number for points?
+[Khách] Có ạ, mình có app đây! Bạn quét mã này giúp mình nhé?	[Customer] Yes, I have the app! Can you scan this?
+[Thu ngân] Rồi ạ, bạn đã được cộng điểm nha! Bạn có cần túi đựng không?	[Cashier] Got it, you've got your points! Would you like a bag?
+[Khách] Không cần đâu, mình mang túi riêng rồi.	[Customer] No thanks, I brought my own bag.
+[Thu ngân] Tuyệt quá! Tổng của bạn là 8 đô 50 xu ạ. Bên mình có nhận thanh toán không chạm luôn—chỉ cần chạm để trả tiền thôi.	[Cashier] Awesome! Your total is eight dollars and fifty cents. We take contactless payment too—just tap to pay.
+[Khách] Ôi, mình định dùng ví điện tử mà điện thoại vừa hết pin mất rồi! Thôi gửi bạn tờ 20 đô tiền mặt nhé.	[Customer] Oh, I wanted to use my e-wallet, but my phone just died! Here's a twenty-dollar bill instead.
+[Thu ngân] Không sao đâu ạ! Tiền thừa của bạn đây—11 đô 50 xu—với hóa đơn của bạn nha.	[Cashier] No worries at all! Here's your change—eleven dollars and fifty cents—and your receipt.
+[Khách] Cảm ơn nhé! Chúc bạn một ngày vui vẻ!	[Customer] Thanks! Have a great day!

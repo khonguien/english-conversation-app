@@ -8,6 +8,9 @@ import {
   ShoppingBag,
   MessagesSquare,
   Briefcase,
+  Target,
+  Stethoscope,
+  Store,
   Compass,
   User,
   Bot,
@@ -38,6 +41,12 @@ export const TopicIcon: React.FC<TopicIconProps> = ({ topicId, ...props }) => {
       return <MessagesSquare {...props} />;
     case "workplace":
       return <Briefcase {...props} />;
+    case "interview":
+      return <Target {...props} />;
+    case "hospital":
+      return <Stethoscope {...props} />;
+    case "convenience_store":
+      return <Store {...props} />;
     default:
       return <Compass {...props} />;
   }

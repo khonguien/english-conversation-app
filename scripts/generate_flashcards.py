@@ -41,6 +41,18 @@ ROLE_VI_MAP = {
     "shopper": "Khách",
     "learner": "Bạn",
     "remote worker": "Khách",
+    "ms. clara vance": "Nhà tuyển dụng",
+    "clara": "Nhà tuyển dụng",
+    "interviewer": "Nhà tuyển dụng",
+    "hr lead": "Nhà tuyển dụng",
+    "alex": "Ứng viên",
+    "candidate": "Ứng viên",
+    "cs docs": "Ứng viên",
+    "doctor": "Bác sĩ",
+    "dr. sarah chen": "Bác sĩ Sarah Chen",
+    "nurse": "Y tá",
+    "pharmacist": "Dược sĩ",
+    "patient": "Bệnh nhân",
 }
 
 def get_role_vi(role_en: str, speaker: str) -> str:
@@ -80,7 +92,10 @@ def generate_topic_flashcards(topic_id: str, script_dir: str, base_dir: str):
         "shopping": "Shopping",
         "socializing": "Socializing",
         "transportation": "Transportation",
-        "workplace": "Workplace"
+        "workplace": "Workplace",
+        "interview": "Interview",
+        "hospital": "Hospital",
+        "convenience_store": "Convenience Store"
     }
     folder_name = folder_mapping.get(topic_id.lower(), topic_folder_name)
     
