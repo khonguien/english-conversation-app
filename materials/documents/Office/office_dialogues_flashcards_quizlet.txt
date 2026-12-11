@@ -1,0 +1,30 @@
+[Nhân viên] Chào bạn! Tôi nghe nói bạn muốn trao đổi về cuộc họp dự án chiều nay. Mọi thứ ổn cả chứ?	[Office Manager] Hi! I heard you wanted to talk about this afternoon's project meeting. Is everything okay?
+[Khách] Thật ra có hai thành viên bị ốm nghỉ hôm nay, nên mình cần dời lịch họp sang sáng mai ạ.	[Employee] Actually, two team members are out sick, so we need to reschedule it for tomorrow morning.
+[Nhân viên] Không vấn đề gì đâu. Vậy mình hoãn đến 10 giờ sáng mai nhé. Bạn có cần phòng lớn không?	[Office Manager] No problem at all. Let's postpone it until 10 AM tomorrow. Do you need a big room?
+[Khách] Dạ có, nhóm mình có tám người. Phòng họp B có còn trống lúc 10 giờ không ạ?	[Employee] Yes, there are eight of us. Is Conference Room B available at 10?
+[Nhân viên] Để tôi xem lịch đã... Có, phòng đó hoàn toàn trống! Tôi sẽ đặt ngay cho bạn.	[Office Manager] Let me check the calendar... Yes, it's completely free! I'll book it for you right now.
+[Khách] Tuyệt quá, cảm ơn anh/chị! Phòng đó có máy chiếu không ạ? Tụi em có slide cần trình chiếu.	[Employee] Awesome, thanks! Does it have a projector? We have slides to show.
+[Nhân viên] Có chứ, trong đó có máy chiếu mới và bảng trắng luôn. Bạn còn cần gì nữa không?	[Office Manager] Yes, there's a new projector and a whiteboard in there. Anything else you need?
+[Khách] Thế là ổn rồi ạ. Chiều nay em sẽ cập nhật lại chương trình họp rồi gửi đi.	[Employee] That's great. I'll update the agenda and send it out this afternoon.
+[Nhân viên] Nghe hợp lý đấy. Nhớ thông báo cho tất cả người tham dự về việc đổi phòng nữa nhé.	[Office Manager] Sounds good. Just make sure you notify all the attendees about the room change too.
+[Khách] Dạ vâng, em sẽ làm ngay! Cảm ơn anh/chị nhiều ạ.	[Employee] Will do! Thanks so much for your help.
+[Nhân viên] Chào bạn! Trông bạn hơi căng thẳng. Thiết bị văn phòng có vấn đề gì à?	[Office Admin Assistant] Hey! You look a bit stressed. Is there an issue with the office equipment?
+[Khách] Ừ, máy photocopy ở tầng mình lại hỏng nữa rồi. Hình như bị kẹt giấy nặng lắm.	[Employee] Yeah, the photocopier on our floor is out of order again. I think it has a bad paper jam.
+[Nhân viên] Ôi không, lại nữa à! Bạn đã thử mở cửa bên hông ra gỡ chưa?	[Office Admin Assistant] Oh no, not again! Did you try opening the side door to clear it?
+[Khách] Mình thử rồi mà giấy kẹt sâu bên trong quá. Mình gọi kỹ thuật viên nhé?	[Employee] I did, but the paper is stuck deep inside. Should we call a technician?
+[Nhân viên] Chắc chắn rồi. Mình sẽ gọi bên sửa chữa ngay. Tạm thời bạn dùng máy in ở tầng ba nhé.	[Office Admin Assistant] Definitely. I'll call the repair company right away. You can use the printer on the third floor for now.
+[Khách] Cảm ơn nhé! À nhân tiện, chỗ mình cũng hết hộp mực đen rồi.	[Employee] Thanks! Oh, while I'm here, we're also out of black ink cartridges.
+[Nhân viên] Mình nhớ rồi. Mình có cần thêm văn phòng phẩm nào khác không? Giấy A4 hay bút chẳng hạn?	[Office Admin Assistant] Got it. Do we need any other office supplies? Maybe A4 paper or pens?
+[Khách] Có chứ! Mình đang sắp hết giấy A4 với giấy ghi chú.	[Employee] Yes, please! We're running low on A4 paper and sticky notes.
+[Nhân viên] Okie, chiều nay mình sẽ đặt hàng để thứ Năm mọi thứ về tới nơi.	[Office Admin Assistant] Alright, I'll place an order this afternoon so everything arrives by Thursday.
+[Khách] Tuyệt vời, cảm ơn bạn nhiều nhé!	[Employee] Perfect, thank you so much!
+[Nhân viên] Xin chào, tôi là Kenji Tanaka gọi từ công ty Pacific Trading. Cho tôi nói chuyện với ông Lee được không?	[Mr. Tanaka] Hello, this is Kenji Tanaka calling from Pacific Trading. May I speak with Mr. Lee, please?
+[Khách] Chào buổi sáng ông Tanaka! Ông vui lòng giữ máy một lát để tôi kiểm tra xem ông ấy có ở bàn làm việc không nhé.	[Receptionist / Employee] Good morning, Mr. Tanaka! Please hold the line for a moment while I check if he's at his desk.
+[Nhân viên] Được, không sao đâu. Cảm ơn cô/anh.	[Mr. Tanaka] Sure, no problem. Thank you.
+[Khách] Cảm ơn ông đã chờ. Rất tiếc là ông Lee đang họp rồi ạ. Ông có muốn tôi nối máy sang trợ lý của ông ấy không, hay tôi có thể ghi lại lời nhắn?	[Receptionist / Employee] Thank you for waiting. I'm sorry, Mr. Lee is in a meeting right now. Would you like me to put you through to his assistant, or may I take a message?
+[Nhân viên] Ồ, cô/anh cứ ghi lại lời nhắn giúp tôi nhé. Tôi gọi để xác nhận lịch hẹn ngày mai lúc 2 giờ chiều.	[Mr. Tanaka] Oh, you can just take a message. I'm calling to confirm our appointment for tomorrow at 2 PM.
+[Khách] Tôi đã ghi nhận—xác nhận lịch hẹn 2 giờ chiều mai. Tôi có cần nhờ ông ấy gọi lại cho ông không ạ?	[Receptionist / Employee] Got it—confirming tomorrow's 2 PM appointment. Should I ask him to call you back?
+[Nhân viên] Vâng, nhờ cô/anh nhé, nếu có gì thay đổi. Ông ấy có thể gọi cho tôi qua số 555-0192, máy lẻ 204.	[Mr. Tanaka] Yes, please, if anything changes. He can reach me at 555-0192, extension 204.
+[Khách] Để tôi đọc lại ạ: 555-0192, số máy lẻ 204. Tôi sẽ chuyển lời ngay cho ông Lee sau khi ông ấy họp xong.	[Receptionist / Employee] Let me repeat that: 555-0192, extension 204. I'll make sure Mr. Lee gets this right after his meeting.
+[Nhân viên] Đúng rồi. Cảm ơn cô/anh rất nhiều nhé!	[Mr. Tanaka] That's right. Thank you very much for your help!
+[Khách] Không có gì đâu ông Tanaka. Chúc ông một ngày tốt lành!	[Receptionist / Employee] You're welcome, Mr. Tanaka. Have a great day!

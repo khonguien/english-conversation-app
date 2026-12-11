@@ -103,8 +103,8 @@ Verify generated output files:
      - **Dimensions:** 16:9 Widescreen (`13.333` x `7.5` inches).
      - **Typography:** Quy tắc cỡ chữ tối thiểu **14pt** (`min_font_size = 14pt`) cho toàn bộ lời thoại và nội dung học tập.
      - **Hero Card Vocabulary:** 1 từ / 1 slide, ảnh Irasutoya transparent PNG lớn bên trái, IPA + nghĩa + cụm từ + câu ví dụ bên phải.
-     - **Dynamic Avatar Dialogue Scenes:** Avatar nhân vật gắn kế bên từng lượt thoại (Staff bên trái, Guest bên phải).
-     - **Full Script Review Slides:** 1 slide Full English và 1 slide Full Tiếng Việt sau mỗi kịch bản hội thoại.
+     - **Editorial Courseware Scenes, Dark Reflex & 2-Column Full Script:** Tuân thủ đầy đủ [`irasutoya/SKILL.md`](file:///D:/Desktop/English%20in%20Conservation/.agent/skills/irasutoya/SKILL.md) (Scenario Divider trước mỗi kịch bản, Avatar Halo + Nameplate, Callout pointer chuẩn OOXML `-0.535` / `0.535`, highlight từ vựng mục tiêu, Dark Reflex Challenge Mode, và Full Script 2 cột). Cấm dùng bong bóng phẳng không có mũi nhọn.
+     - **Shared Engine:** Dùng [`materials/tools/irasutoya_deck_engine.py`](file:///D:/Desktop/English%20in%20Conservation/materials/tools/irasutoya_deck_engine.py) trong `materials/tools/generate_<topic>_pptx_vivid.py` (không copy-paste boilerplate).
      - *Defensive lock handling:* Fall back to `<Topic>_v2.pptx` if PowerPoint holds a file lock on Windows.
 3. **NotebookLM Prompts (`materials/documents/<Topic>/notebooklm_ppt_prompt.md`):**
    - Provide Standard Prompt (~650 chars), Ultra-Compact Prompt (<300 chars), and Audio Overview / Podcast Prompt.
@@ -132,11 +132,14 @@ node scripts/verify_topics.js
 
 # 2. Validate full Next.js production compilation
 npm run build
+# 3. Audit PPTX geometry & render check
+genoffice slides audit materials/slides/<Topic>.pptx --json
 ```
 
 **Success Criteria:**
 - `verify_topics.js` prints `ALL VALID!`.
 - `npm run build` exits with code `0` (Zero TypeScript or JSX errors).
+- `genoffice slides audit` reports `0` errors.
 - Flashcards file has valid tab characters on every dialogue line.
 
 ---

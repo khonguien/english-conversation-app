@@ -170,10 +170,10 @@ Hệ thống sử dụng file Python trong thư mục `scripts/` làm gốc. Kh�
 1. **Slide Plain Text (`materials/documents/{{TOPIC}}/{{topic}}_ppt.txt`):**
    - Định dạng chia rõ: `[SLIDE 1: COVER]`, `[SLIDE 2: AGENDA]`, `[SLIDE 3-5: VOCABULARY]`, `[SLIDE 6: DIALOGUE EN]`, `[SLIDE 7: DIALOGUE VI]`, `[SLIDE 8: HINTS]`.
 
-2. **Bộ tạo PowerPoint tự động (`materials/tools/generate_{{topic}}_pptx.py`):**
-   - Kích thước: Widescreen 16:9 (`slide_width = 13.333 inches`, `slide_height = 7.5 inches`).
-   - Font đồng bộ: `Times New Roman`.
-   - Layout 2 cột: Cột trái nội dung song ngữ, cột phải placeholder hình ảnh minh họa thực tế.
+2. **Bộ tạo PowerPoint tự động (`materials/tools/generate_{{topic}}_pptx_vivid.py` + wrapper `generate_{{topic}}_pptx.py`):**
+   - Dùng shared engine `materials/tools/irasutoya_deck_engine.py` theo chuẩn [`irasutoya/SKILL.md`](file:///D:/Desktop/English%20in%20Conservation/.agent/skills/irasutoya/SKILL.md).
+   - Kích thước: Widescreen 16:9 (`13.333" x 7.5"`), font `Segoe UI`, cỡ chữ tối thiểu `14pt` cho toàn bộ nội dung học tập.
+   - Cấu trúc Editorial Courseware v2: Minimalist Cover (không có Agenda) → Hero Card Vocabulary → Scenario Divider (Deep Navy) → Dialogue Scenes (Callout `-0.535 / 0.535`, Avatar Halo, Progress Bar, Vocab Highlight) → Dark Reflex Challenge → 2-Column Full Script (EN + VI).
    - Cơ chế phòng thủ: Tự động lưu `_v2.pptx` nếu file chính đang bị mở bởi ứng dụng PowerPoint.
 
 3. **Prompt NotebookLM Studio (`materials/documents/{{TOPIC}}/notebooklm_ppt_prompt.md`):**
@@ -203,12 +203,14 @@ node scripts/verify_topics.js
 
 # 2. Kiểm tra biên dịch Production Web App Next.js
 npm run build
+# 3. Kiểm tra hình học & xuất ảnh kiểm chứng PPTX
+genoffice slides audit materials/slides/<Topic>.pptx --json
 ```
 
 **Tiêu chí thành công:**
-- `verify_topics.js`: Thông báo `ALL VALID! Total Topics: 8, Total Scenarios: ..., Total Vocab: ...`.
+- `verify_topics.js`: Thông báo `ALL VALID!`.
 - `npm run build`: Exit code 0, không có lỗi TypeScript, không có lỗi cú pháp.
-- File `.pptx` mở bình thường, không lỗi layout tràn chữ.
+- `genoffice slides audit`: 0 error, file `.pptx` không lỗi tràn chữ hay lệch callout.
 
 ---
 
@@ -221,7 +223,7 @@ Dùng checklist này để rà soát trước khi bàn giao:
 - [ ] **Đầy đủ dữ liệu:** 100% mẫu câu thô ban đầu có xuất hiện trong hội thoại hoặc phụ lục tra cứu chưa?
 - [ ] **Từ vựng:** Các từ vựng cốt lõi có đủ IPA, từ loại, nghĩa tiếng Việt, collocations và câu ví dụ chưa?
 - [ ] **Đồng bộ:** Dữ liệu web (`.json`) và tài liệu học (`.md`) có khớp nhau hoàn toàn qua build script không?
-- [ ] **Trình chiếu:** File slide plain-text và `.pptx` đã được xuất đủ 25 trang chưa?
+- [ ] **Trình chiếu:** File slide plain-text và `.pptx` (Editorial Courseware v2) đã được xuất và qua `genoffice slides audit` (0 error) chưa?
 - [ ] **Flashcard Quizlet:** Đã chạy sinh file `{{topic}}_dialogues_flashcards_quizlet.txt` chuẩn định dạng Tab-delimited với 100% câu thoại chưa?
 - [ ] **Build:** Đã chạy `verify_topics.js` và `npm run build` đạt kết quả xanh (Green) chưa?
 

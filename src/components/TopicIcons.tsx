@@ -11,6 +11,7 @@ import {
   Target,
   Stethoscope,
   Store,
+  Building2,
   Compass,
   User,
   Bot,
@@ -47,6 +48,8 @@ export const TopicIcon: React.FC<TopicIconProps> = ({ topicId, ...props }) => {
       return <Stethoscope {...props} />;
     case "convenience_store":
       return <Store {...props} />;
+    case "office":
+      return <Building2 {...props} />;
     default:
       return <Compass {...props} />;
   }

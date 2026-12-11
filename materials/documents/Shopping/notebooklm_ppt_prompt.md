@@ -1,0 +1,10 @@
+# NotebookLM Prompts — Smart Shopping (Tech, Cosmetics & Groceries)
+
+## 1. Standard Slide Deck Prompt (~650 chars)
+Create a visually engaging, practical English conversation slide deck on **"Smart Shopping: Tech, Cosmetics & Groceries"** for Vietnamese learners. Structure into 3 real-world scenarios: (1) Tech & Electronics Store (specs, compatible with, display model, in stock, trade-in, international warranty, return policy, tax refund); (2) Cosmetics & Duty-Free (sensitive skin, fragrance-free, non-comedogenic, tester, patch test, shade, travel-size, expiry date); (3) Everyday Supermarket (aisle, fresh produce, organic/free-range, best-before date, weigh per kilo, self-checkout, reusable bag, loyalty card). Include 1 vocabulary card per term with IPA + Vietnamese meaning + collocations, bilingual dialogue scenes, and a full English + Vietnamese script per scenario. Use clean 16:9 layout, minimum 14pt text.
+
+## 2. Ultra-Compact Prompt (<300 chars)
+16:9 English lesson deck: "Smart Shopping" (Tech Store, Cosmetics/Sephora, Supermarket). Cover 24 key terms (specs, warranty, non-comedogenic, patch test, shade, aisle, produce, self-checkout) with IPA + VI meaning, natural 8-turn dialogues, reflex EN/VI drills, and full scripts. Min 14pt.
+
+## 3. Audio Overview / Podcast Prompt
+Host a natural, upbeat bilingual-friendly English podcast episode helping Vietnamese learners master real-world shopping in three distinct settings: buying gadgets at a tech flagship store (asking about specs, compatibility, international warranty, and tourist tax refund), shopping for skincare and makeup at Duty-Free or Sephora (sensitive skin, fragrance-free, non-comedogenic, patch test, finding your shade, under-100ml travel-size), and doing a fast everyday grocery run at a supermarket (finding aisles, checking best-before dates, weighing produce per kilo, and handling self-checkout with a reusable bag and loyalty card). Emphasize natural colloquial fillers ("Sure thing", "Got it", "I'll take both") instead of textbook phrasing.

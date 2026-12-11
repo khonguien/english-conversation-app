@@ -1,19 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const topicsDir = path.join(__dirname, '..', 'src', 'data', 'topics');
-const files = [
-  'airport.json',
-  'restaurant.json',
-  'hotel.json',
-  'transportation.json',
-  'cafe.json',
-  'shopping.json',
-  'socializing.json',
-  'workplace.json',
-  'interview.json',
-  'hospital.json',
-  'convenience_store.json'
-];
+const files = fs.readdirSync(topicsDir).filter(f => f.endsWith('.json')).sort();
 
 let totalScenarios = 0;
 let totalVocab = 0;

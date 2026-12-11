@@ -73,6 +73,53 @@ WORKPLACE_ASSET_QUERIES = {
     "deco_workplace": ["オフィスビル", "物流センター", "オフィス 職場", "ビル 街"]
 }
 
+INTERVIEW_ASSET_QUERIES = {
+    # Characters
+    "char_interviewer_hr": ["面接官 女性", "面接官 スーツ", "人事 面接 女性", "会社員 女性 スーツ"],
+    "char_candidate_experienced": ["面接 受ける 男性", "面接 スーツ 男性", "就職活動 男性", "会社員 若手 男性"],
+
+    # Vocabularies
+    "vocab_track_record": ["実績 表彰", "表彰状", "グラフ 上昇 ビジネス", "仕事 成果"],
+    "vocab_competency": ["スキル アップ", "ビジネス スキル", "能力 向上", "勉強 スーツ"],
+    "vocab_freight_forwarding": ["コンテナ船", "貨物船", "貿易船", "コンテナ 港"],
+    "vocab_bill_of_lading": ["貿易 書類", "契約書", "書類 確認", "重要書類"],
+    "vocab_booking_confirmation": ["チケット 予約", "予約 確認", "パソコン 予約", "切符"],
+    "vocab_customer_retention": ["握手 ビジネス", "信頼 関係", "顧客 満足", "笑顔 接客"],
+    "vocab_discrepancy": ["間違い 探す", "書類 確認 間違い", "虫眼鏡 書類", "困る 書類"],
+    "vocab_amendment_fee": ["書類 修正", "訂正 印", "ペン 修正", "書類 書き直す"],
+    "vocab_demurrage_detention": ["コンテナ ヤード", "港 コンテナ", "クレーン 港", "荷物 倉庫"],
+    "vocab_career_advancement": ["階段 登る ビジネス", "昇進", "出世 階段", "成長 ビジネス"],
+    "vocab_cultural_alignment": ["チームワーク 円陣", "仲間 絆", "協力 ビジネス", "握手 チーム"],
+    "vocab_kpi": ["目標 達成 グラフ", "KPI グラフ", "ビジネス 成果 目標", "グラフ"]
+}
+
+TRANSPORTATION_ASSET_QUERIES = {
+    # Characters
+    "char_taxi_driver": ["タクシー 運転手 男性", "タクシー ドライバー", "運転手 男性"],
+    "char_passenger": ["旅行者 男性 スーツケース", "乗客 男性 タクシー", "旅行者 男性"],
+    "char_station_staff": ["駅員 男性", "駅員 制服", "駅員 案内"],
+    "char_traveler": ["旅行者 女性 スーツケース", "観光客 女性", "電車 乗客"],
+    "char_local_resident": ["案内する人 男性", "親切な人 案内", "街を歩く人 男性"],
+    "char_lost_tourist": ["道に迷う人", "観光客 困る", "地図を見る人"],
+
+    # Vocabularies
+    "vocab_fare": ["切符 運賃", "電車の切符", "運賃 表"],
+    "vocab_transfer": ["地下鉄", "乗り換え 電車", "電車の乗り換え"],
+    "vocab_landmark": ["時計台", "有名な建物", "観光名所 建物"],
+    "vocab_taximeter": ["タクシー", "タクシー メーター", "料金メーター タクシー"],
+    "vocab_drop_off": ["タクシー", "車 降りる", "タクシー 降車"],
+    "vocab_keep_the_change": ["お釣り チップ", "お金 渡す", "会計 チップ"],
+    "vocab_turnstile": ["改札", "自動改札機", "改札口 電車"],
+    "vocab_platform": ["電車のホーム", "駅 ホーム", "プラットホーム"],
+    "vocab_rechargeable_card": ["交通系ICカード", "ICカード タッチ", "電子マネー カード"],
+    "vocab_intersection": ["交差点", "スクランブル交差点", "道路 交差点"],
+    "vocab_within_walking_distance": ["徒歩 散歩", "歩く 人 街", "近所 散歩"],
+    "vocab_blocks": ["ビル 街", "街並み ビル", "街 区画"],
+
+    # Decorative
+    "deco_transportation": ["乗り物", "街 交通 機関", "電車 バス タクシー 街"]
+}
+
 def search_irasutoya(query):
     """Search irasutoya.com and return the highest resolution transparent PNG URL."""
     encoded = urllib.parse.quote(query)
@@ -141,7 +188,7 @@ def get_or_download_asset(asset_key, queries=None):
     if os.path.exists(target_path) and os.path.getsize(target_path) > 1000:
         return target_path
     
-    query_list = queries or WORKPLACE_ASSET_QUERIES.get(asset_key) or HOTEL_ASSET_QUERIES.get(asset_key, [asset_key])
+    query_list = queries or TRANSPORTATION_ASSET_QUERIES.get(asset_key) or WORKPLACE_ASSET_QUERIES.get(asset_key) or HOTEL_ASSET_QUERIES.get(asset_key, [asset_key])
     for q in query_list:
         print(f"Searching Irasutoya for [{asset_key}] using query: '{q}'...")
         img_url = search_irasutoya(q)
@@ -177,9 +224,32 @@ def download_all_workplace_assets():
     print("=== Finished downloading Workplace Assets ===")
     return asset_paths
 
+def download_all_transportation_assets():
+    """Download all needed transportation assets and return a dictionary of paths."""
+    print("=== Downloading all Transportation Irasutoya Assets ===")
+    asset_paths = {}
+    for key, queries in TRANSPORTATION_ASSET_QUERIES.items():
+        path = get_or_download_asset(key, queries)
+        asset_paths[key] = path
+    print("=== Finished downloading Transportation Assets ===")
+    return asset_paths
+
+def download_all_interview_assets():
+    """Download all needed interview assets and return a dictionary of paths."""
+    print("=== Downloading all Interview Irasutoya Assets ===")
+    asset_paths = {}
+    for key, queries in INTERVIEW_ASSET_QUERIES.items():
+        path = get_or_download_asset(key, queries)
+        asset_paths[key] = path
+    print("=== Finished downloading Interview Assets ===")
+    return asset_paths
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and "hotel" in sys.argv:
+    if len(sys.argv) > 1 and "interview" in sys.argv:
+        download_all_interview_assets()
+    elif len(sys.argv) > 1 and "transportation" in sys.argv:
+        download_all_transportation_assets()
+    elif len(sys.argv) > 1 and "hotel" in sys.argv:
         download_all_hotel_assets()
     else:
         download_all_workplace_assets()
-    download_all_hotel_assets()

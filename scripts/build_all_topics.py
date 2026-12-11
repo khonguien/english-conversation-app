@@ -12,6 +12,7 @@ from data_workplace import WORKPLACE_DATA
 from data_interview import INTERVIEW_DATA
 from data_hospital import HOSPITAL_DATA
 from data_convenience_store import CONVENIENCE_STORE_DATA
+from data_office import OFFICE_DATA
 
 BASE_DOCS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "materials", "documents"))
 TOPICS_JSON_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src", "data", "topics"))
@@ -26,6 +27,7 @@ TOPICS_LIST = [
     ("Interview", "interview", INTERVIEW_DATA),
     ("Hospital", "hospital", HOSPITAL_DATA),
     ("Convenience Store", "convenience_store", CONVENIENCE_STORE_DATA),
+    ("Office", "office", OFFICE_DATA),
 ]
 
 def render_markdown(topic_data):
@@ -115,40 +117,29 @@ def main():
 
     # 2. Update src/data/topics/index.ts
     index_ts_path = os.path.join(TOPICS_JSON_DIR, "index.ts")
-    index_ts_content = """import { Topic } from "@/types/conversation";
-import airportTopic from "./airport.json";
-import restaurantTopic from "./restaurant.json";
-import hotelTopic from "./hotel.json";
-import transportationTopic from "./transportation.json";
-import cafeTopic from "./cafe.json";
-import shoppingTopic from "./shopping.json";
-import socializingTopic from "./socializing.json";
-import workplaceTopic from "./workplace.json";
-import interviewTopic from "./interview.json";
-import hospitalTopic from "./hospital.json";
+    ordered_ids = ["airport", "restaurant"] + [tid for _, tid, _ in TOPICS_LIST]
+    def _var_name(tid):
+        parts = tid.split("_")
+        return parts[0] + "".join(p.capitalize() for p in parts[1:]) + "Topic"
+
+    imports_block = "\n".join(f'import {_var_name(tid)} from "./{tid}.json";' for tid in ordered_ids)
+    items_block = "\n".join(f"  {_var_name(tid)} as unknown as Topic," for tid in ordered_ids)
+    index_ts_content = f"""import {{ Topic }} from "@/types/conversation";
+{imports_block}
 
 export const ALL_TOPICS: Topic[] = [
-  airportTopic as unknown as Topic,
-  restaurantTopic as unknown as Topic,
-  hotelTopic as unknown as Topic,
-  transportationTopic as unknown as Topic,
-  cafeTopic as unknown as Topic,
-  shoppingTopic as unknown as Topic,
-  socializingTopic as unknown as Topic,
-  workplaceTopic as unknown as Topic,
-  interviewTopic as unknown as Topic,
-  hospitalTopic as unknown as Topic,
+{items_block}
 ];
 
-export function getTopicById(id: string): Topic | undefined {
+export function getTopicById(id: string): Topic | undefined {{
   return ALL_TOPICS.find((t) => t.id === id);
-}
+}}
 
-export function getScenarioById(topicId: string, scenarioId: string) {
+export function getScenarioById(topicId: string, scenarioId: string) {{
   const topic = getTopicById(topicId);
   if (!topic) return undefined;
   return topic.scenarios.find((s) => s.id === scenarioId);
-}
+}}
 """
     with open(index_ts_path, "w", encoding="utf-8") as f:
         f.write(index_ts_content)

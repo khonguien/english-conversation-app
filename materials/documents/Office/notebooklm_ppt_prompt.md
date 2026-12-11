@@ -1,0 +1,10 @@
+# NotebookLM Prompts — Office Operations
+
+## 1. Standard Slide Deck Prompt (~650 chars)
+Create a clear, practical A2-B1 English conversation slide deck on **"Office Operations"** (TOEIC Part 3–4 style) for Vietnamese learners. Structure into 3 everyday office scenarios: (1) Rescheduling a Meeting & Booking a Conference Room (reschedule, postpone, available, conference room, projector, agenda, attendee); (2) Reporting a Broken Photocopier & Ordering Supplies (photocopier, out of order, paper jam, technician, ink cartridge, office supplies, place an order); (3) Answering the Phone, Taking a Message & Confirming Appointments (hold the line, put you through, take a message, confirm, appointment, call back, extension). Include 1 vocabulary card per term with IPA + Vietnamese meaning + collocations, natural bilingual dialogue scenes, and a full English + Vietnamese script per scenario. Use clean 16:9 layout, minimum 14pt text.
+
+## 2. Ultra-Compact Prompt (<300 chars)
+16:9 A2-B1 English lesson deck: "Office Operations" (Meeting & Room Booking, Copier & Supplies, Phone & Appointments). Cover 21 key terms (reschedule, postpone, conference room, projector, agenda, out of order, paper jam, technician, take a message, extension) with IPA + VI meaning, natural dialogues, and full scripts. Min 14pt.
+
+## 3. Audio Overview / Podcast Prompt
+Host a friendly, practical A2-B1 English podcast episode helping Vietnamese learners handle three common office situations: (1) rescheduling a project meeting, checking if Conference Room B is available with a projector, and updating the agenda for attendees; (2) reporting an out-of-order photocopier with a paper jam, calling a technician, and placing an order for ink cartridges, A4 paper, and sticky notes; (3) answering a business phone call, asking the caller to hold the line, taking a message to confirm an appointment, and noting down a callback number with an extension. Emphasize natural, polite everyday workplace English instead of stiff textbook phrases.

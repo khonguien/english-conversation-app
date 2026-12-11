@@ -95,7 +95,8 @@ def generate_topic_flashcards(topic_id: str, script_dir: str, base_dir: str):
         "workplace": "Workplace",
         "interview": "Interview",
         "hospital": "Hospital",
-        "convenience_store": "Convenience Store"
+        "convenience_store": "Convenience Store",
+        "office": "Office"
     }
     folder_name = folder_mapping.get(topic_id.lower(), topic_folder_name)
     
@@ -149,7 +150,7 @@ def main():
     current_dir = os.path.dirname(os.path.abspath(__file__))
     base_dir = os.path.abspath(os.path.join(current_dir, ".."))
     
-    all_topics = ["cafe", "hotel", "transportation", "shopping", "socializing", "workplace"]
+    all_topics = ["cafe", "hotel", "transportation", "shopping", "socializing", "workplace", "interview", "hospital", "convenience_store", "office"]
     
     if args.topic.lower() == "all":
         for t in all_topics:

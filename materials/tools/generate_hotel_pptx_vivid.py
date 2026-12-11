@@ -453,22 +453,28 @@ def add_character_scene_slide(prs, scene_meta, left_char_info, right_char_info, 
                 
             # 2. Staff Speech Bubble to the right of Avatar
             bubble_left = Inches(0.8) + avatar_w + Inches(0.25)
-            bubble = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, bubble_left, top_pos, bubble_w, bubble_h)
+            bubble = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGULAR_CALLOUT, bubble_left, top_pos, bubble_w, bubble_h)
             bubble.fill.solid()
             bubble.fill.fore_color.rgb = BUBBLE_STAFF_BG
             bubble.line.color.rgb = BUBBLE_STAFF_LINE
             bubble.line.width = Pt(1.5)
+            bubble.adjustments[0] = -0.06  # Pointer points to Left avatar
+            bubble.adjustments[1] = 0.35   # Eye/mouth level
+            bubble.adjustments[2] = 0.12   # Rounded corner
             
             prefix = f"🛎️ {turn['roleName']}:"
             prefix_col = COLOR_NAVY_PRIMARY
         else:
             # 1. Guest Speech Bubble on the Left
             bubble_left = Inches(0.8)
-            bubble = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, bubble_left, top_pos, bubble_w, bubble_h)
+            bubble = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGULAR_CALLOUT, bubble_left, top_pos, bubble_w, bubble_h)
             bubble.fill.solid()
             bubble.fill.fore_color.rgb = BUBBLE_GUEST_BG
             bubble.line.color.rgb = BUBBLE_GUEST_LINE
             bubble.line.width = Pt(1.5)
+            bubble.adjustments[0] = 1.06   # Pointer points to Right avatar
+            bubble.adjustments[1] = 0.35   # Eye/mouth level
+            bubble.adjustments[2] = 0.12   # Rounded corner
             
             # 2. Guest Avatar on the Right of Bubble
             avatar_path = get_asset(right_char_info["img"])
@@ -772,330 +778,71 @@ def add_practice_challenge_slide(prs):
 # MAIN GENERATION PIPELINE
 # ==============================================================================
 def main():
-    print(f"Creating vivid presentation: {OUTPUT_PATH}")
+    from irasutoya_deck_engine import add_cover_slide, add_hero_vocab_slide, build_standard_scenario, create_deck
+    print(f"Creating Editorial Courseware v2 presentation: {OUTPUT_PATH}")
     prs = create_deck()
-    
-    # 1. Slide 1: Cover
-    print("Building Slide 1: Cover...")
-    add_cover_slide(prs)
-    
-    # 2. Slide 2: Agenda
-    print("Building Slide 2: Agenda...")
-    add_agenda_slide(prs)
-    
-    # 3. Slides 3-14: 12 Hero Card Vocabulary Slides
-    print("Building Slides 3-14: 12 Hero Vocabulary Slides...")
-    vocab_items = [
-        {
-            "word": "reservation", "partOfSpeech": "n", "ipa": "/ˌrezərˈveɪʃn/",
-            "meaningVi": "sự đặt phòng trước",
-            "category_vi": "Tiếp tân & Nhận phòng (Check-in)",
-            "collocations": [
-                "have a reservation under the name... (đặt phòng dưới tên...)",
-                "make an advance reservation (tiến hành đặt trước)"
-            ],
-            "exampleEn": "I have a reservation under the name Vân.",
-            "exampleVi": "Em mới đặt phòng dưới tên Vân ạ.",
-            "img": "vocab_reservation.png"
-        },
-        {
-            "word": "key card", "partOfSpeech": "n", "ipa": "/ˈkiː kɑːrd/",
-            "meaningVi": "thẻ từ mở khóa phòng",
-            "category_vi": "Tiếp tân & Nhận phòng (Check-in)",
-            "collocations": [
-                "tap the key card to unlock (quẹt thẻ từ mở khóa)",
-                "here is your key card (đây là thẻ phòng của bạn)"
-            ],
-            "exampleEn": "Here's your key card. Your room is on the 3rd floor.",
-            "exampleVi": "Đây là thẻ phòng ạ. Phòng của mình ở trên lầu 3 nha.",
-            "img": "vocab_key_card.png"
-        },
-        {
-            "word": "sea view", "partOfSpeech": "n phr", "ipa": "/ˈsiː vjuː/",
-            "meaningVi": "tầm nhìn hướng ra biển",
-            "category_vi": "Tiếp tân & Nhận phòng (Check-in)",
-            "collocations": [
-                "room with a sea view (phòng ban công nhìn ra biển)",
-                "upgrade to an ocean view suite (nâng hạng phòng hướng biển)"
-            ],
-            "exampleEn": "Could I have a room with a sea view?",
-            "exampleVi": "Em có thể nhận phòng view biển được không ạ?",
-            "img": "vocab_sea_view.png"
-        },
-        {
-            "word": "breakfast served", "partOfSpeech": "v phr", "ipa": "/ˈbrekfəst sɜːrvd/",
-            "meaningVi": "giờ phục vụ bữa sáng buffet",
-            "category_vi": "Tiện ích & Ẩm thực (Dining)",
-            "collocations": [
-                "complimentary breakfast included (bữa sáng miễn phí đi kèm)",
-                "breakfast is served from 6 to 9 am (phục vụ từ 6 đến 9 giờ)"
-            ],
-            "exampleEn": "Breakfast is served from 6 to 9 am on the 2nd floor.",
-            "exampleVi": "Bữa sáng được phục vụ từ 6 đến 9 giờ sáng tại tầng 2.",
-            "img": "vocab_breakfast.png"
-        },
-        {
-            "word": "housekeeping", "partOfSpeech": "n", "ipa": "/ˈhaʊskiːpɪŋ/",
-            "meaningVi": "bộ phận phục vụ dọn buồng phòng",
-            "category_vi": "Buồng phòng & Dịch vụ (Housekeeping)",
-            "collocations": [
-                "call housekeeping for extra towels (gọi dọn phòng xin thêm khăn)",
-                "housekeeping service daily (dịch vụ dọn buồng phòng mỗi ngày)"
-            ],
-            "exampleEn": "Housekeeping, how can I help you? I'm here to clean your room.",
-            "exampleVi": "Bộ phận buồng phòng, em có thể vào dọn phòng cho mình ạ.",
-            "img": "vocab_housekeeping.png"
-        },
-        {
-            "word": "bed sheets", "partOfSpeech": "n phr", "ipa": "/ˈbed ʃiːts/",
-            "meaningVi": "ga trải giường sạch",
-            "category_vi": "Buồng phòng & Dịch vụ (Housekeeping)",
-            "collocations": [
-                "change the bed sheets (thay ga trải giường mới)",
-                "fresh cotton linen (vải trải giường cotton sạch sẽ)"
-            ],
-            "exampleEn": "I'll change the bed sheets for your room right away.",
-            "exampleVi": "Em sẽ thay ga giường cho mình ngay nha.",
-            "img": "vocab_bed_sheets.png"
-        },
-        {
-            "word": "room service", "partOfSpeech": "n phr", "ipa": "/ˈruːm sɜːrvɪs/",
-            "meaningVi": "dịch vụ phục vụ ăn uống tận phòng",
-            "category_vi": "Buồng phòng & Dịch vụ (Housekeeping)",
-            "collocations": [
-                "order in-room dining (gọi món ăn phục vụ tận phòng)",
-                "collect the room service tray (dọn khay đồ ăn sau bữa)"
-            ],
-            "exampleEn": "Room service, I've brought your order. Enjoy your meal!",
-            "exampleVi": "Em mang đồ ăn lên cho anh chị đây ạ. Chúc chị ngon miệng ạ.",
-            "img": "vocab_room_service.png"
-        },
-        {
-            "word": "amenities", "partOfSpeech": "n", "ipa": "/əˈmenətiz/",
-            "meaningVi": "đồ dùng tiện nghi phòng tắm & khách sạn",
-            "category_vi": "Buồng phòng & Dịch vụ (Housekeeping)",
-            "collocations": [
-                "replenish bathroom amenities (bổ sung đồ dùng vệ sinh)",
-                "complimentary toiletries (dầu gội, sữa tắm miễn phí)"
-            ],
-            "exampleEn": "I'll replenish the amenities and bring drinking water right away.",
-            "exampleVi": "Để em bổ sung đồ dùng trong phòng và mang nước uống lên ngay ạ.",
-            "img": "vocab_amenities.png"
-        },
-        {
-            "word": "clogged", "partOfSpeech": "adj", "ipa": "/klɑːɡd/",
-            "meaningVi": "bị tắc, bị nghẹt dòng nước",
-            "category_vi": "Sự cố phòng tắm & Kỹ thuật (Plumbing)",
-            "collocations": [
-                "clogged toilet bowl (bồn cầu bị tắc không xả trôi được)",
-                "blocked drainage pipe (đường ống thoát nước bị nghẹt)"
-            ],
-            "exampleEn": "Even the toilet is clogged! Could you fix it?",
-            "exampleVi": "Nhà vệ sinh lại còn bị tắc nữa! Em sửa giúp chị được không?",
-            "img": "vocab_clogged_toilet.png"
-        },
-        {
-            "word": "leak", "partOfSpeech": "v, n", "ipa": "/liːk/",
-            "meaningVi": "rò rỉ nước tràn ra sàn",
-            "category_vi": "Sự cố phòng tắm & Kỹ thuật (Plumbing)",
-            "collocations": [
-                "water leaking onto the bathroom floor (nước rò rỉ tràn sàn)",
-                "toilet keeps running and leaking (bồn cầu cứ xả rò mãi)"
-            ],
-            "exampleEn": "There's water leaking onto the floor from the pipe.",
-            "exampleVi": "Nước cứ rò rỉ từ đường ống tràn trên sàn ạ.",
-            "img": "vocab_leaking_water.png"
-        },
-        {
-            "word": "water pressure", "partOfSpeech": "n phr", "ipa": "/ˈwɔːtər ˈpreʃər/",
-            "meaningVi": "lực nước, áp lực dòng chảy",
-            "category_vi": "Sự cố phòng tắm & Kỹ thuật (Plumbing)",
-            "collocations": [
-                "low water pressure in shower (lực vòi hoa sen rất yếu)",
-                "strong water stream (dòng nước chảy mạnh)"
-            ],
-            "exampleEn": "The water pressure is very low and there's no hot water.",
-            "exampleVi": "Lực nước yếu lắm ạ và không có cả nước nóng.",
-            "img": "vocab_water_pressure.png"
-        },
-        {
-            "word": "check out", "partOfSpeech": "v phr, n", "ipa": "/ˈtʃek aʊt/",
-            "meaningVi": "làm thủ tục trả phòng & lấy biên lai",
-            "category_vi": "Tiện ích & Trả phòng (Concierge)",
-            "collocations": [
-                "check-out time is at 12 noon (giờ trả phòng là 12h trưa)",
-                "settle minibar bill and get receipt (thanh toán bill và lấy hóa đơn)"
-            ],
-            "exampleEn": "I'd like to check out, please! Can I pay by card?",
-            "exampleVi": "Em muốn trả phòng ạ! Em thanh toán bằng thẻ được không?",
-            "img": "vocab_check_out.png"
-        }
-    ]
-    
-    for idx, v in enumerate(vocab_items, start=1):
-        add_hero_vocab_slide(prs, idx, len(vocab_items), v, v["img"])
-        
-    # 4. Slides 15-23: 9 Character Scene Dialogue Slides
-    print("Building Slides 15-23: 9 Character Scene Dialogue Slides...")
-    
-    # ----------------------------------------------------
-    # SCENARIO 1: CHECK-IN & SEA VIEW ROOM (3 scenes)
-    # ----------------------------------------------------
-    s1_left = {"role_name": "Receptionist", "role_vi": "Lễ tân", "img": "char_receptionist.png"}
-    s1_right = {"role_name": "Guest (Vân)", "role_vi": "Khách lưu trú", "img": "char_guest.png"}
-    
-    # Scene 1: Arrival & Reservation Lookup (Turns 1-2)
-    s1_c1 = {
-        "scenario_num": "1", "scene_num": 1, "total_scenes": 3,
-        "title": "CHECK-IN & TIẾP NHẬN ĐẶT PHÒNG",
-        "situation": "Tình huống: Khách đến quầy lễ tân The Grand Horizon Hotel thông báo đặt phòng trước."
+    add_cover_slide(prs, "At the Hotel 🏨", "THE GRAND HORIZON HOTEL & RESORT\nEnglish in Conservation Series", "char_receptionist.png")
+
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
+    from data_hotel import HOTEL_DATA
+
+    vocab_img_map = {
+        "reservation": "vocab_reservation.png",
+        "key card": "vocab_key_card.png",
+        "sea view": "vocab_sea_view.png",
+        "breakfast served": "vocab_breakfast.png",
+        "fresh towels": "vocab_towels.png",
+        "make up the room": "vocab_housekeeping.png",
+        "clogged": "vocab_clogged_toilet.png",
+        "leaking": "vocab_leaking_water.png",
+        "technician": "vocab_technician.png",
+        "within walking distance": "vocab_walking_distance.png",
+        "recommend": "vocab_recommend.png",
+        "check out": "vocab_checkout.png",
     }
-    t1_c1 = [
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Hello! Welcome to our hotel. How can I help you today?", "textVi": "Em chào chị ạ! Chào mừng đến với khách sạn bên em. Em có thể giúp gì được cho chị ạ?"},
-        {"speaker": "user", "roleName": "Guest (Vân)", "textEn": "Hi! I have a reservation under the name Vân. I'd like to check in, please!", "textVi": "Dạ em mới đặt phòng dưới tên Vân ạ. Em muốn làm thủ tục nhận phòng ạ!"}
-    ]
-    add_character_scene_slide(prs, s1_c1, s1_left, s1_right, t1_c1)
+    all_vocab = []
+    for scen in HOTEL_DATA["scenarios"]:
+        if scen["order"] in (1, 2, 3, 4):
+            for v in scen.get("vocabulary", []):
+                v_copy = dict(v)
+                v_copy["category_vi"] = scen.get("section", "Từ vựng Khách Sạn")
+                all_vocab.append(v_copy)
 
-    # Scene 2: ID Check, Sea View & Breakfast (Turns 3-5)
-    s1_c2 = {
-        "scenario_num": "1", "scene_num": 2, "total_scenes": 3,
-        "title": "XÁC NHẬN CĂN CƯỚC, PHÒNG VIEW BIỂN & ĂN SÁNG",
-        "situation": "Tình huống: Xuất trình CCCD, xin phòng hướng biển và hỏi giờ phục vụ bữa sáng buffet."
-    }
-    t1_c2 = [
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Have you made a reservation online? May I see your ID, please? Please wait a moment.", "textVi": "Chị đã đặt phòng trước chưa ạ? Cho em xin tên và em có thể xem căn cước của chị được không ạ? Đợi em một chút nha."},
-        {"speaker": "user", "roleName": "Guest (Vân)", "textEn": "Sure, here is my ID. Could I have a room with a sea view? And is breakfast included?", "textVi": "Dạ đây là căn cước của em. Em có thể nhận phòng view biển được không ạ? Giá này đã bao gồm bữa sáng chưa ạ?"},
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Yes, breakfast is served from 6 to 9 am! Your room is ready. Your room is on the 3rd floor.", "textVi": "Dạ có, bữa sáng được phục vụ từ 6 đến 9 giờ ạ! Phòng của mình được rồi đấy ạ, phòng ở trên lầu 3 nha."}
-    ]
-    add_character_scene_slide(prs, s1_c2, s1_left, s1_right, t1_c2)
+    for idx, v in enumerate(all_vocab, start=1):
+        add_hero_vocab_slide(prs, idx, len(all_vocab), v, vocab_img_map.get(v["word"], "char_receptionist.png"), "Từ vựng Khách Sạn")
 
-    # Scene 3: Checkout Time & Key Card Handover (Turns 6-8)
-    s1_c3 = {
-        "scenario_num": "1", "scene_num": 3, "total_scenes": 3,
-        "title": "BÀN GIAO THẺ TỪ PHÒNG 304 & MẬT KHẨU WI-FI",
-        "situation": "Tình huống: Khách hỏi giờ check-out, nhận thẻ từ phòng 304 và thông tin Wi-Fi."
-    }
-    t1_c3 = [
-        {"speaker": "user", "roleName": "Guest (Vân)", "textEn": "Awesome! What time is check out? Does the room have Wi-Fi?", "textVi": "Tuyệt quá! Cho em hỏi mấy giờ trả phòng ạ? Phòng có Wi-Fi miễn phí không ạ?"},
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Check out is at 12:00 noon. Here's your key card. The Wi-Fi password is on this card. If you need any assistance, please call the reception.", "textVi": "Giờ trả phòng là 12h trưa ạ. Đây là thẻ phòng ạ. Mật khẩu Wi-Fi được ghi trên thẻ này ạ. Cần hỗ trợ gì anh chị cứ gọi lễ tân nha."},
-        {"speaker": "user", "roleName": "Guest (Vân)", "textEn": "Thank you so much for your help!", "textVi": "Dạ em cảm ơn chị nhiều ạ!"}
-    ]
-    add_character_scene_slide(prs, s1_c3, s1_left, s1_right, t1_c3)
+    char_rec = {"img": "char_receptionist.png", "role": "Receptionist"}
+    char_hk = {"img": "char_housekeeper.png", "role": "Housekeeper"}
+    char_guest = {"img": "char_guest.png", "role": "Guest (Vân)"}
 
-    # Full Script Slides for Scenario 1
-    full_s1 = t1_c1 + t1_c2 + t1_c3
-    add_full_script_slide(prs, "Check-in & Phòng View Biển", 1, full_s1, is_vietnamese=False)
-    add_full_script_slide(prs, "Check-in & Phòng View Biển", 1, full_s1, is_vietnamese=True)
+    s1 = HOTEL_DATA["scenarios"][1]; t1 = s1["sampleDialogue"]
+    build_standard_scenario(prs, s1, "01", char_rec, char_guest, [
+        ("Đón Khách & Xác Nhận Đặt Phòng", "Vân đến quầy lễ tân làm thủ tục nhận phòng đã đặt trước.", t1[0:2]),
+        ("Đề Nghị Phòng View Biển", "Lễ tân kiểm tra hệ thống và nâng hạng phòng tầng 3 hướng biển.", t1[2:4]),
+        ("Nhận Thẻ Từ & Hỏi Tiện Ích", "Lễ tân giao thẻ từ phòng 304 và hướng dẫn giờ ăn sáng, Wi-Fi.", t1[4:6]),
+        ("Hoàn Tất Check-in & Chúc Nghỉ Dưỡng", "Khách cảm ơn và di chuyển lên phòng.", t1[6:8]),
+    ], tag_suffix="HOTEL ENGLISH")
 
-    # ----------------------------------------------------
-    # SCENARIO 2: HOUSEKEEPING & ROOM SERVICE (2 scenes)
-    # ----------------------------------------------------
-    s2_left_hk = {"role_name": "Housekeeping", "role_vi": "Buồng phòng", "img": "char_housekeeper.png"}
-    s2_left_rs = {"role_name": "Room Service", "role_vi": "Phục vụ phòng", "img": "vocab_room_service.png"}
-    
-    # Scene 1: Housekeeping, Bed Sheets & Extra Water (Turns 1-4)
-    s2_c1 = {
-        "scenario_num": "2", "scene_num": 1, "total_scenes": 2,
-        "title": "DỌN PHÒNG, THAY GA GIƯỜNG & XIN THÊM NƯỚC",
-        "situation": "Tình huống: Nhân viên buồng phòng gõ cửa xin phép dọn phòng và bổ sung vật dụng tiện nghi."
-    }
-    t2_c1 = [
-        {"speaker": "ai", "roleName": "Housekeeping", "textEn": "Housekeeping, how can I help you? May I come in? I'm here to clean your room.", "textVi": "Bộ phận buồng phòng, em có thể giúp gì được cho chị ạ? Em có thể vào dọn phòng cho mình ạ."},
-        {"speaker": "user", "roleName": "Guest (Room 304)", "textEn": "Yes, please come in! Could I get an extra towel, please?", "textVi": "Dạ được, em vào đi! Cho em xin thêm khăn tắm được không ạ?"},
-        {"speaker": "ai", "roleName": "Housekeeping", "textEn": "Certainly! I'll change the bed sheets and replenish the amenities right away. Do you need more drinking water or toilet paper?", "textVi": "Dạ được ạ! Em sẽ thay ga giường cho mình nha, để em bổ sung đồ dùng ngay. Chị có cần thêm nước uống hay giấy vệ sinh không ạ?"},
-        {"speaker": "user", "roleName": "Guest (Room 304)", "textEn": "Yes, two extra bottles of drinking water and some toilet paper would be great. Thank you!", "textVi": "Dạ cho em xin thêm hai chai nước uống và ít giấy vệ sinh nữa là tuyệt ạ. Em cảm ơn!"}
-    ]
-    add_character_scene_slide(prs, s2_c1, s2_left_hk, s1_right, t2_c1)
+    s2 = HOTEL_DATA["scenarios"][2]; t2 = s2["sampleDialogue"]
+    build_standard_scenario(prs, s2, "02", char_hk, char_guest, [
+        ("Yêu Cầu Dọn Phòng & Thêm Khăn Sạch", "Vân nhờ nhân viên buồng phòng dọn phòng và xin thêm khăn tắm.", t2[0:3]),
+        ("Đặt Dịch Vụ Phòng & Chúc Ngon Miệng", "Khách gọi thêm đồ ăn nhẹ lên phòng.", t2[3:6]),
+        ("Hoàn Tất Phục Vụ Phòng", "Nhân viên xác nhận và chúc khách nghỉ ngơi thoải mái.", t2[6:]),
+    ], tag_suffix="HOTEL ENGLISH")
 
-    # Scene 2: Room Service Delivery (Turns 5-8)
-    s2_c2 = {
-        "scenario_num": "2", "scene_num": 2, "total_scenes": 2,
-        "title": "GIAO MÓN ĂN TẬN PHÒNG (ROOM SERVICE)",
-        "situation": "Tình huống: Nhân viên mang món ăn nóng sốt lên phòng và dặn khách liên hệ sau khi dùng xong."
-    }
-    t2_c2 = [
-        {"speaker": "ai", "roleName": "Room Service", "textEn": "Room service, I've brought your order. Please check your order.", "textVi": "Em mang đồ ăn lên cho anh chị đây ạ. Chị kiểm tra lại giùm em nha."},
-        {"speaker": "user", "roleName": "Guest (Room 304)", "textEn": "Looks delicious! Thank you.", "textVi": "Trông ngon quá! Cảm ơn bạn nha."},
-        {"speaker": "ai", "roleName": "Room Service", "textEn": "Enjoy your meal! Please call reception when you're finished so we can collect the tray.", "textVi": "Chúc chị ngon miệng ạ! Khi dùng xong, mình gọi lễ tân nha để bên em lên dọn khay ạ."},
-        {"speaker": "user", "roleName": "Guest (Room 304)", "textEn": "Sure thing, I will. Thanks again!", "textVi": "Được chứ, lát ăn xong chị gọi. Cảm ơn em nhiều nha!"}
-    ]
-    add_character_scene_slide(prs, s2_c2, s2_left_rs, s1_right, t2_c2)
+    s3 = HOTEL_DATA["scenarios"][3]; t3 = s3["sampleDialogue"]
+    build_standard_scenario(prs, s3, "03", char_rec, char_guest, [
+        ("Báo Sự Cố Bồn Cầu Tắc & Rò Rỉ Nước", "Khách gọi xuống lễ tân báo sự cố đường ống nước trong phòng tắm.", t3[0:3]),
+        ("Cử Kỹ Thuật Viên & Xin Lỗi Khách", "Lễ tân xin lỗi và cử kỹ thuật viên lên xử lý ngay.", t3[3:6]),
+        ("Xác Nhận Khắc Phục Xong", "Sự cố được xử lý ổn thỏa, khách hài lòng.", t3[6:]),
+    ], tag_suffix="HOTEL ENGLISH")
 
-    # Full Script Slides for Scenario 2
-    full_s2 = t2_c1 + t2_c2
-    add_full_script_slide(prs, "Housekeeping & Room Service", 2, full_s2, is_vietnamese=False)
-    add_full_script_slide(prs, "Housekeeping & Room Service", 2, full_s2, is_vietnamese=True)
-
-    # ----------------------------------------------------
-    # SCENARIO 3: BATHROOM PLUMBING ISSUES (2 scenes)
-    # ----------------------------------------------------
-    s3_left_tech = {"role_name": "Technician", "role_vi": "Kỹ thuật bảo trì", "img": "char_technician.png"}
-    
-    # Scene 1: Reporting Breakdown (Turns 1-3)
-    s3_c1 = {
-        "scenario_num": "3", "scene_num": 1, "total_scenes": 2,
-        "title": "PHẢN ÁNH BỒN CẦU TẮC & SỰ CỐ PHÒNG TẮM",
-        "situation": "Tình huống: Khách gọi điện khẩn cấp báo bồn cầu bị tắc và phòng tắm không sạch sẽ."
-    }
-    t3_c1 = [
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Front desk, how can I help you today?", "textVi": "Lễ tân xin nghe, em có thể giúp gì được cho chị ạ?"},
-        {"speaker": "user", "roleName": "Guest (Room 304)", "textEn": "Hello! There seems to be a problem with the bathroom in room 304. The bathroom is not very clean, and even the toilet is clogged!", "textVi": "Alo em ơi! Phòng tắm phòng 304 có vấn đề anh ạ. Phòng tắm không sạch sẽ cho lắm ạ, nhà vệ sinh lại còn bị tắc nữa."},
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Oh, I am terribly sorry to hear that! What else is happening in there?", "textVi": "Ôi em thật sự xin lỗi chị ạ! Còn vấn đề gì nữa không chị?"}
-    ]
-    add_character_scene_slide(prs, s3_c1, s1_left, s1_right, t3_c1)
-
-    # Scene 2: Dispatching Technician & Room Switch Promise (Turns 4-8)
-    s3_c2 = {
-        "scenario_num": "3", "scene_num": 2, "total_scenes": 2,
-        "title": "CỬ THỢ KỸ THUẬT & CAM KẾT ĐỔI PHÒNG NGAY",
-        "situation": "Tình huống: Lễ tân cử thợ kỹ thuật lên xử lý trong 5 phút và sẵn sàng đổi phòng mới nếu không khắc phục kịp."
-    }
-    t3_c2 = [
-        {"speaker": "user", "roleName": "Guest (Room 304)", "textEn": "The toilet keeps running, the faucet isn't working, and the water pressure is very low with water leaking onto the floor!", "textVi": "Nước cứ rò mãi, vòi nước không hoạt động, lực nước yếu lắm mà nước còn rò rỉ tràn sàn nữa ạ!"},
-        {"speaker": "ai", "roleName": "Technician / Reception", "textEn": "I apologize! Our technician will be there in 5 minutes. If it cannot be fixed immediately, we will switch you to another room right away.", "textVi": "Em thành thật xin lỗi chị! Thợ kỹ thuật bên em sẽ có mặt trong 5 phút. Nếu không sửa được ngay bên em sẽ đổi phòng khác cho mình ngay lập tức ạ."},
-        {"speaker": "user", "roleName": "Guest (Room 304)", "textEn": "I appreciate your prompt assistance. Thank you!", "textVi": "Bên anh hỗ trợ nhiệt tình và nhanh chóng quá, em cảm ơn nhé!"}
-    ]
-    add_character_scene_slide(prs, s3_c2, s3_left_tech, s1_right, t3_c2)
-
-    # Full Script Slides for Scenario 3
-    full_s3 = t3_c1 + t3_c2
-    add_full_script_slide(prs, "Sự Cố Phòng Tắm & Kỹ Thuật", 3, full_s3, is_vietnamese=False)
-    add_full_script_slide(prs, "Sự Cố Phòng Tắm & Kỹ Thuật", 3, full_s3, is_vietnamese=True)
-
-    # ----------------------------------------------------
-    # SCENARIO 4: CONCIERGE & CHECK-OUT (2 scenes)
-    # ----------------------------------------------------
-    # Scene 1: Beach Directions & Restaurant Recommendations (Turns 1-4)
-    s4_c1 = {
-        "scenario_num": "4", "scene_num": 1, "total_scenes": 2,
-        "title": "HỎI ĐƯỜNG RA BÃI BIỂN & GỢI Ý NHÀ HÀNG NGON",
-        "situation": "Tình huống: Khách nhờ Lễ tân hướng dẫn đường đi bộ ra biển và gợi ý quán hải sản ngon gần khách sạn."
-    }
-    t4_c1 = [
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Good morning! How may I assist you today?", "textVi": "Chào buổi sáng chị ạ! Em có thể giúp gì được cho chị hôm nay ạ?"},
-        {"speaker": "user", "roleName": "Guest (Vân)", "textEn": "Could you tell me how to get to the beach from here? Is it within walking distance?", "textVi": "Anh có thể chỉ em đường ra bãi biển từ đây được không ạ? Đi bộ ra có gần không anh?"},
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "It's just a 5-minute walk straight down this avenue! Very convenient.", "textVi": "Dạ bãi biển chỉ cách đây 5 phút đi bộ thẳng theo đại lộ này thôi ạ! Rất gần và thuận tiện."},
-        {"speaker": "user", "roleName": "Guest (Vân)", "textEn": "Awesome! Could you recommend a good seafood restaurant nearby for lunch?", "textVi": "Hay quá! Anh có thể gợi ý cho em một nhà hàng hải sản ngon gần đây để ăn trưa không ạ?"}
-    ]
-    add_character_scene_slide(prs, s4_c1, s1_left, s1_right, t4_c1)
-
-    # Scene 2: Minibar Bill, Card Payment & Receipt (Turns 5-8)
-    s4_c2 = {
-        "scenario_num": "4", "scene_num": 2, "total_scenes": 2,
-        "title": "TRẢ THẺ PHÒNG, THANH TOÁN THẺ & NHẬN HÓA ĐƠN",
-        "situation": "Tình huống: Trả thẻ phòng 304, thanh toán tiền minibar $20 bằng thẻ tín dụng và nhận biên lai."
-    }
-    t4_c2 = [
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Definitely Seafood Garden down the block! Are you ready to check out now?", "textVi": "Chắc chắn là quán Seafood Garden ở cuối dãy phố ạ! Mình muốn làm thủ tục trả phòng luôn chưa ạ?"},
-        {"speaker": "user", "roleName": "Guest (Vân)", "textEn": "Yes, I'd like to check out now. Here is my key card. Can I pay by card, and could I have the receipt?", "textVi": "Dạ em muốn trả phòng luôn ạ. Đây là thẻ phòng ạ. Em thanh toán bằng thẻ và cho em xin hóa đơn với ạ."},
-        {"speaker": "ai", "roleName": "Receptionist", "textEn": "Certainly! Here is your card and receipt. Have a wonderful trip ahead!", "textVi": "Dạ được chứ ạ! Đây là thẻ và hóa đơn của mình ạ. Chúc chị có một chuyến đi tuyệt vời phía trước nha!"}
-    ]
-    add_character_scene_slide(prs, s4_c2, s1_left, s1_right, t4_c2)
-
-    # Full Script Slides for Scenario 4
-    full_s4 = t4_c1 + t4_c2
-    add_full_script_slide(prs, "Concierge & Check-out", 4, full_s4, is_vietnamese=False)
-    add_full_script_slide(prs, "Concierge & Check-out", 4, full_s4, is_vietnamese=True)
+    s4 = HOTEL_DATA["scenarios"][4]; t4 = s4["sampleDialogue"]
+    build_standard_scenario(prs, s4, "04", char_rec, char_guest, [
+        ("Hỏi Đường Ra Biển & Gợi Ý Nhà Hàng", "Vân hỏi đường đi bộ ra biển và nhờ gợi ý quán hải sản ngon.", t4[0:3]),
+        ("Trả Thẻ Phòng, Thanh Toán & Hóa Đơn", "Vân làm thủ tục check-out, thanh toán thẻ và nhận biên lai.", t4[3:]),
+    ], tag_suffix="HOTEL ENGLISH")
 
     # 5. Slide 24: Deep Dive - Plumbing Issues & Polite Complaint Formula
     print("Building Slide 24: Deep Dive - Bathroom Issues...")

@@ -9,6 +9,8 @@ import socializingTopic from "./socializing.json";
 import workplaceTopic from "./workplace.json";
 import interviewTopic from "./interview.json";
 import hospitalTopic from "./hospital.json";
+import convenienceStoreTopic from "./convenience_store.json";
+import officeTopic from "./office.json";
 
 export const ALL_TOPICS: Topic[] = [
   airportTopic as unknown as Topic,
@@ -21,6 +23,8 @@ export const ALL_TOPICS: Topic[] = [
   workplaceTopic as unknown as Topic,
   interviewTopic as unknown as Topic,
   hospitalTopic as unknown as Topic,
+  convenienceStoreTopic as unknown as Topic,
+  officeTopic as unknown as Topic,
 ];
 
 export function getTopicById(id: string): Topic | undefined {

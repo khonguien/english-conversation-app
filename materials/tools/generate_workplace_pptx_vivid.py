@@ -469,22 +469,28 @@ def add_character_scene_slide(prs, scene_meta, left_char_info, right_char_info, 
                 
             # 2. Left Speech Bubble (Soft Blue)
             bubble_left = Inches(0.8) + avatar_w + Inches(0.25)
-            bubble = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, bubble_left, top_pos, bubble_w, bubble_h)
+            bubble = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGULAR_CALLOUT, bubble_left, top_pos, bubble_w, bubble_h)
             bubble.fill.solid()
             bubble.fill.fore_color.rgb = BUBBLE_AI_BG
             bubble.line.color.rgb = BUBBLE_AI_LINE
             bubble.line.width = Pt(1.5)
+            bubble.adjustments[0] = -0.06  # Pointer points to Left avatar
+            bubble.adjustments[1] = 0.35   # Eye/mouth level
+            bubble.adjustments[2] = 0.12   # Rounded corner
             
             prefix = f"💬 {turn['roleName']}:"
             prefix_col = COLOR_NAVY_PRIMARY
         else:
             # 1. Right Speech Bubble (Soft Warm Amber)
             bubble_left = Inches(0.8)
-            bubble = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, bubble_left, top_pos, bubble_w, bubble_h)
+            bubble = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGULAR_CALLOUT, bubble_left, top_pos, bubble_w, bubble_h)
             bubble.fill.solid()
             bubble.fill.fore_color.rgb = BUBBLE_USER_BG
             bubble.line.color.rgb = BUBBLE_USER_LINE
             bubble.line.width = Pt(1.5)
+            bubble.adjustments[0] = 1.06   # Pointer points to Right avatar
+            bubble.adjustments[1] = 0.35   # Eye/mouth level
+            bubble.adjustments[2] = 0.12   # Rounded corner
             
             # 2. Right Avatar
             avatar_path = get_asset(right_char_info["img"])
@@ -949,21 +955,12 @@ def add_action_challenge_slide(prs):
 # MAIN BUILD PIPELINE
 # ==============================================================================
 def main():
-    print("=== Generating Vivid Workplace.pptx (37 Slides) ===")
+    from irasutoya_deck_engine import add_cover_slide, add_hero_vocab_slide, build_standard_scenario, create_deck
+    print("=== Generating Editorial Courseware v2 Workplace.pptx ===")
     prs = create_deck()
-    
-    # 1. Slide 1: Cover
-    print("Building Slide 1: Cover...")
-    add_cover_slide(prs)
-    
-    # 2. Slide 2: Agenda
-    print("Building Slide 2: Agenda...")
-    add_agenda_slide(prs)
-    
-    # 3. Slides 3-14: 12 Hero Card Vocabulary Slides
-    print("Building Slides 3-14: 12 Hero Cards...")
+    add_cover_slide(prs, "Work & Career 💼", "CORPORATE LOGISTICS & CAREER SERIES\nEnglish in Conservation Curriculum 2026", "char_office_man_b.png")
+
     vocab_image_map = [
-        # (vocab_item, image_filename, badge)
         (WORKPLACE_DATA["scenarios"][0]["vocabulary"][0], "vocab_freight_forwarding.png", "VẬN TẢI & GIAO NHẬN (1/12)"),
         (WORKPLACE_DATA["scenarios"][0]["vocabulary"][1], "vocab_cut_off_time.png", "HẠN CHÓT TÀU CHẠY (2/12)"),
         (WORKPLACE_DATA["scenarios"][1]["vocabulary"][0], "vocab_freelance.png", "LÀM VIỆC TỰ DO (3/12)"),
@@ -975,113 +972,40 @@ def main():
         (WORKPLACE_DATA["scenarios"][3]["vocabulary"][1], "vocab_salary.png", "LƯƠNG & ĐÃI NGỘ (9/12)"),
         (WORKPLACE_DATA["scenarios"][3]["vocabulary"][2], "vocab_networking.png", "KẾT NỐI QUAN HỆ (10/12)"),
         (WORKPLACE_DATA["scenarios"][4]["vocabulary"][0], "vocab_internship.png", "THỰC TẬP TÍCH LŨY (11/12)"),
-        (WORKPLACE_DATA["scenarios"][4]["vocabulary"][1], "vocab_resign.png", "BƯỚC NGOẶT NGHỈ VIỆC (12/12)")
+        (WORKPLACE_DATA["scenarios"][4]["vocabulary"][1], "vocab_resign.png", "BƯỚC NGOẶT NGHỈ VIỆC (12/12)"),
     ]
-    for v_item, img_file, badge in vocab_image_map:
-        add_hero_vocab_slide(prs, v_item, img_file, badge)
-        
-    # 4. Slides 15-30: 4 Conversational Scenarios
-    print("Building Slides 15-30: 4 Scenarios (8 Scene Slides + 8 Full Script Slides)...")
-    
-    char_a = {"img": "char_office_man_a.png", "name": "Friend A / Colleague A"}
-    char_b = {"img": "char_office_man_b.png", "name": "Friend B / Coordinator"}
-    char_leaving = {"img": "char_colleague_leaving.png", "name": "Colleague A"}
-    
-    # --- Scenario 1: Job Setup (What Do You Do for a Living?) ---
-    s1_data = WORKPLACE_DATA["scenarios"][1]
-    s1_turns = s1_data["sampleDialogue"]
-    
-    # Scene 1: Turns 1-3
-    s1_c1 = {
-        "scenario_num": "1", "scene_num": 1, "total_scenes": 2,
-        "title": "HỎI THĂM NGHỀ NGHIỆP: LOGISTICS VS FREELANCE",
-        "situation": "Tình huống: Hai đứa bạn gặp nhau, A làm thiết kế tự do/remote, B làm điều phối logistics tại văn phòng."
-    }
-    add_character_scene_slide(prs, s1_c1, char_a, char_b, s1_turns[0:3])
-    
-    # Scene 2: Turns 4-6
-    s1_c2 = {
-        "scenario_num": "1", "scene_num": 2, "total_scenes": 2,
-        "title": "VĂN PHÒNG NHỘN NHỊP & TINH THẦN ĐỒNG ĐỘI",
-        "situation": "Tình huống: B giải thích đặc thù văn phòng bận rộn và cách cả team hỗ trợ nhau vượt qua stress."
-    }
-    add_character_scene_slide(prs, s1_c2, char_a, char_b, s1_turns[3:6])
-    
-    # Full Script Slides for Scenario 1
-    add_full_script_slide(prs, "What Do You Do for a Living?", 1, s1_turns, is_vietnamese=False)
-    add_full_script_slide(prs, "Nghề Nghiệp & Môi Trường Làm Việc", 1, s1_turns, is_vietnamese=True)
+    for idx, (v_item, img_file, badge) in enumerate(vocab_image_map, start=1):
+        v_copy = dict(v_item)
+        v_copy["category_vi"] = badge
+        add_hero_vocab_slide(prs, idx, len(vocab_image_map), v_copy, img_file, "Từ vựng Công Sở & Logistics")
 
-    # --- Scenario 2: Deadlines & Work-Life Balance ---
-    s2_data = WORKPLACE_DATA["scenarios"][2]
-    s2_turns = s2_data["sampleDialogue"]
-    
-    # Scene 1: Turns 1-3
-    s2_c1 = {
-        "scenario_num": "2", "scene_num": 1, "total_scenes": 2,
-        "title": "MÙA CAO ĐIỂM & RƯỢT ĐUỔI GIỜ TÀU CẮT MÁNG",
-        "situation": "Tình huống: Giờ nghỉ trưa hoặc tan ca, B chia sẻ việc 2 container bị nghẽn cảng trước giờ cut-off 5h chiều."
-    }
-    add_character_scene_slide(prs, s2_c1, char_a, char_b, s2_turns[0:3])
-    
-    # Scene 2: Turns 4-5
-    s2_c2 = {
-        "scenario_num": "2", "scene_num": 2, "total_scenes": 2,
-        "title": "LỆCH MÚI GIỜ QUỐC TẾ & CÂN BẰNG CUỘC SỐNG",
-        "situation": "Tình huống: Khó khăn khi đại lý nhắn tin nửa đêm và lời khuyên tắt thông báo nghỉ ngơi cuối tuần."
-    }
-    add_character_scene_slide(prs, s2_c2, char_a, char_b, s2_turns[3:5])
-    
-    # Full Script Slides for Scenario 2
-    add_full_script_slide(prs, "Daily Challenges & Deadlines", 2, s2_turns, is_vietnamese=False)
-    add_full_script_slide(prs, "Áp Lực Giờ Tàu & Cân Bằng Cuộc Sống", 2, s2_turns, is_vietnamese=True)
+    char_a = {"img": "char_office_man_a.png", "role": "Friend A"}
+    char_b = {"img": "char_office_man_b.png", "role": "Coordinator"}
+    char_leaving = {"img": "char_colleague_leaving.png", "role": "Colleague A"}
 
-    # --- Scenario 3: Five-Year Vision & Promotion Banter ---
-    s3_data = WORKPLACE_DATA["scenarios"][3]
-    s3_turns = s3_data["sampleDialogue"]
-    
-    # Scene 1: Turns 1-3
-    s3_c1 = {
-        "scenario_num": "3", "scene_num": 1, "total_scenes": 2,
-        "title": "CÀ KHỊA 5 NĂM: MONG CÒN SỐNG & TĂNG LƯƠNG CHỮA LÀNH",
-        "situation": "Tình huống: Ngồi cà phê chém gió, A hỏi câu phỏng vấn mẫu mực, B trả lời vừa bựa vừa chân thật."
-    }
-    add_character_scene_slide(prs, s3_c1, char_a, char_b, s3_turns[0:3])
-    
-    # Scene 2: Turns 4-5
-    s3_c2 = {
-        "scenario_num": "3", "scene_num": 2, "total_scenes": 2,
-        "title": "NETWORKING QUÁN LẨU BIA BỌT CỨU CONTAINER",
-        "situation": "Tình huống: Tuyệt chiêu networking nhậu thứ Sáu với đại diện hãng tàu để không bị đá rớt cont."
-    }
-    add_character_scene_slide(prs, s3_c2, char_a, char_b, s3_turns[3:5])
-    
-    # Full Script Slides for Scenario 3
-    add_full_script_slide(prs, "Five-Year Vision & Promotion", 3, s3_turns, is_vietnamese=False)
-    add_full_script_slide(prs, "Mục Tiêu 5 Năm & Cà Khịa Thăng Tiến", 3, s3_turns, is_vietnamese=True)
+    s1 = WORKPLACE_DATA["scenarios"][1]; t1 = s1["sampleDialogue"]
+    build_standard_scenario(prs, s1, "01", char_a, char_b, [
+        ("Hỏi Thăm Nghề Nghiệp: Logistics vs Freelance", "Hai đứa bạn gặp nhau, A làm thiết kế tự do/remote, B làm điều phối logistics.", t1[0:3]),
+        ("Văn Phòng Nhộn Nhịp & Tinh Thần Đồng Đội", "B giải thích đặc thù văn phòng bận rộn và cách cả team hỗ trợ nhau.", t1[3:6]),
+    ], tag_suffix="WORK & CAREER")
 
-    # --- Scenario 4: Resignation & Career Transition ---
-    s4_data = WORKPLACE_DATA["scenarios"][4]
-    s4_turns = s4_data["sampleDialogue"]
-    
-    # Scene 1: Turns 1-2
-    s4_c1 = {
-        "scenario_num": "4", "scene_num": 1, "total_scenes": 2,
-        "title": "BƯỚC NGOẶT NGHỀ NGHIỆP: ANH MICHAEL NGHỈ VIỆC",
-        "situation": "Tình huống: Giờ giải lao tại văn phòng, bàn luận về việc một đồng nghiệp lâu năm vừa nộp đơn thôi việc."
-    }
-    add_character_scene_slide(prs, s4_c1, char_leaving, char_b, s4_turns[0:2])
-    
-    # Scene 2: Turns 3-4
-    s4_c2 = {
-        "scenario_num": "4", "scene_num": 2, "total_scenes": 2,
-        "title": "CƠ HỘI MỚI TẠI HÃNG TÀU & BỮA TIỆC CHIA TAY",
-        "situation": "Tình huống: Nhảy sang hãng tàu lớn với đãi ngộ cao hơn và kế hoạch làm tiệc chia tay thứ Sáu."
-    }
-    add_character_scene_slide(prs, s4_c2, char_leaving, char_b, s4_turns[2:4])
-    
-    # Full Script Slides for Scenario 4
-    add_full_script_slide(prs, "Taking the Leap & Resignation", 4, s4_turns, is_vietnamese=False)
-    add_full_script_slide(prs, "Đồng Nghiệp Lâu Năm Xin Nghỉ Việc", 4, s4_turns, is_vietnamese=True)
+    s2 = WORKPLACE_DATA["scenarios"][2]; t2 = s2["sampleDialogue"]
+    build_standard_scenario(prs, s2, "02", char_a, char_b, [
+        ("Mùa Cao Điểm & Rượt Đuổi Giờ Tàu Cắt Máng", "B chia sẻ việc 2 container bị nghẽn cảng trước giờ cut-off 5h chiều.", t2[0:3]),
+        ("Lệch Múi Giờ Quốc Tế & Cân Bằng Cuộc Sống", "Khó khăn khi đại lý nhắn tin nửa đêm và lời khuyên tắt thông báo nghỉ ngơi.", t2[3:5]),
+    ], tag_suffix="WORK & CAREER")
+
+    s3 = WORKPLACE_DATA["scenarios"][3]; t3 = s3["sampleDialogue"]
+    build_standard_scenario(prs, s3, "03", char_a, char_b, [
+        ("Cà Khịa 5 Năm: Mong Còn Sống & Tăng Lương", "Ngồi cà phê chém gió, A hỏi câu phỏng vấn mẫu mực, B trả lời vừa bựa vừa thật.", t3[0:3]),
+        ("Networking Quán Lẩu Bia Bọt Cứu Container", "Tuyệt chiêu networking nhậu thứ Sáu với đại diện hãng tàu để không rớt cont.", t3[3:5]),
+    ], tag_suffix="WORK & CAREER")
+
+    s4 = WORKPLACE_DATA["scenarios"][4]; t4 = s4["sampleDialogue"]
+    build_standard_scenario(prs, s4, "04", char_leaving, char_b, [
+        ("Bước Ngoặt Nghỉ Việc & Tiệc Chia Tay", "Đồng nghiệp quyết định nghỉ việc sang hãng tàu quốc tế, cả nhóm tổ chức chia tay.", t4[0:2]),
+        ("Chúc Mừng Chặng Đường Mới", "Cả nhóm chúc mừng và giữ liên lạc trong ngành logistics.", t4[2:4]),
+    ], tag_suffix="WORK & CAREER")
 
     # 5. Slides 31-32: Starter Questions (2 slides, 4 questions)
     print("Building Slides 31-32: Starter Questions...")
